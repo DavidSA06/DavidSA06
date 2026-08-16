@@ -8,7 +8,7 @@ My name is David Silva. I hold a Master’s degree in Applied Physics and am the
   <tr>
     <td><img src="https://skillicons.dev/icons?i=arduino" width="50" height="50" alt="Arduino Icon" title="Arduino" /></td>
     <td><a href="https://deepnote.com/@david-silva-apango"><img src="https://static.crozdesk.com/web_app_library/providers/logos/000/012/667/original/deepnote-1619699007-logo.png?1619699007" width="50" height="50" alt="Deepnote Icon" title="Deepnote" /></a></td>
-    <td><a href="https://www.geogebra.org/u/davidsa06"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Geogebra.svg/2048px-Geogebra.svg.png" width="50" height="50" alt="Geogebra Icon" title="Geogebra" /></a></td>
+    <td><a href="https://www.geogebra.org/u/davidsa06"><img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Geogebra.svg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original" width="50" height="50" alt="Geogebra Icon" title="Geogebra" /></a></td>
     <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="50" height="50" alt="git Icon" title="git" /></td>
     <td><img src="https://skillicons.dev/icons?i=github" width="50" height="50" alt="GitHub Icon" title="GitHub" /></td>
     <td><img src="https://avatars.githubusercontent.com/u/33467679?s=280&v=4" width="50" height="50" alt="Google Colab Icon" title="Google Colab" /></td>
@@ -30,8 +30,8 @@ My name is David Silva. I hold a Master’s degree in Applied Physics and am the
     <td><a href="https://public.tableau.com/app/profile/david.silva2663"><img src="https://cdn.worldvectorlogo.com/logos/tableau-software.svg" width="50" height="50" alt="Tableau Icon" title="Tableau" /></a></td>
   </tr>
   <tr>
-    <td><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/TeXmaker_New_Logo.svg/1200px-TeXmaker_New_Logo.svg.png" width="50" height="50" alt="Texmaker Icon" title="Texmaker" /></td>
-    <td><a href="https://www.tinkercad.com/dashboard/collections/1HubwpKc3if/circuits"><img src="https://morseinstitute.org/wp-content/uploads/2017/12/logo-tinkercad-256.png" width="50" height="50" alt="Tinkercad Icon" title="Tinkercad" /></a></td>
+    <td><img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/TeXmaker_New_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" width="50" height="50" alt="Texmaker Icon" title="Texmaker" /></td>
+    <td><a href="https://www.tinkercad.com/dashboard/collections/1HubwpKc3if/circuits"><img src="https://www.tinkercad.com/favicon.ico" width="50" height="50" alt="Tinkercad Icon" title="Tinkercad" /></a></td>
     <td></td>
     <td></td>
     <td></td>
@@ -78,6 +78,7 @@ My name is David Silva. I hold a Master’s degree in Applied Physics and am the
   <a href="https://www.linkedin.com/in/david-silva-apango-60553714a/">
     <img src="https://img.shields.io/badge/LinkedIn-blue?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn Badge"/>
   </a>
+<!--
   <a href="https://twitter.com/DavidSA06">
     <img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" alt="Twitter Badge"/>
   </a>
@@ -95,7 +96,7 @@ My name is David Silva. I hold a Master’s degree in Applied Physics and am the
   </a>
 <br>
 </div>
-
+-->
 <hr>
 
 ### :bar_chart: My stats
