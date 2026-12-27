@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "17 9 * * *" # Daily, at 09:17 UTC (03:17 in Puebla)
   workflow_dispatch:
-  push:
-    branches: [codex/profile-redesign]
-    paths: ['.github/workflows/update-stats.yml'] # Run once on the review branch when configuration changes
 
 # Avoid concurrent updates to the same SVG files.
 concurrency:
@@ -18,7 +15,7 @@ permissions:
 
 jobs:
   update:
-    if: github.ref_name == github.event.repository.default_branch || github.ref_name == 'codex/profile-redesign'
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
