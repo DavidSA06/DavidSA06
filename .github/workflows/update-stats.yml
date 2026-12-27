@@ -1,0 +1,80 @@
+name: Update profile statistics
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # Daily, at 09:17 UTC (03:17 in Puebla)
+  workflow_dispatch:
+  push:
+    branches: [codex/profile-redesign]
+    paths: ['.github/workflows/update-stats.yml'] # Run once on the review branch when configuration changes
+
+# Avoid concurrent updates to the same SVG files.
+concurrency:
+  group: profile-statistics
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch || github.ref_name == 'codex/profile-redesign'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v6
+
+      - name: Generate overview
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight&hide_rank=true
+          path: stats/overview.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate language statistics
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&theme=tokyonight
+          path: stats/languages.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate 30-day activity graph
+        uses: maurodesouza/github-readme-activity-graph-action@v1
+        with:
+          username: ${{ github.repository_owner }}
+          options: theme=tokyo-night&area=true&days=30&radius=6
+          output_path: stats/activity.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate SVG outputs
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+          for name in ("overview", "languages", "activity"):
+              path = pathlib.Path("stats") / (name + ".svg")
+              root = ET.parse(path).getroot()
+              if root.tag.split("}")[-1] != "svg":
+                  raise ValueError(f"Invalid SVG: {path}")
+              text = " ".join(root.itertext()).lower()
+              if "waiting for first update" in text or "something went wrong" in text:
+                  raise ValueError(f"Not a refreshed statistics card: {path}")
+              print(f"Validated: {path}")
+          PY
+
+      - name: Commit updated cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/overview.svg stats/languages.svg stats/activity.svg
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git commit -m "chore: update profile statistics"
+          git push
